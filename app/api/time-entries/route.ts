@@ -27,6 +27,8 @@ export async function POST(request: NextRequest) {
     const db = (await getMongoClient()).db("worklin");
     const job = await db.collection("jobs").findOne({ _id: new ObjectId(parsed.data.jobId), status: "open" });
     if (!job) return NextResponse.json({ error: "Job not found or closed." }, { status: 404 });
+    const accepted = await db.collection("applications").findOne({ jobId: parsed.data.jobId, workerId: user.id, status: "accepted" });
+    if (!accepted) return NextResponse.json({ error: "Your application must be accepted before recording work." }, { status: 403 });
     const active = await db.collection("timeEntries").findOne({ workerId: user.id, endedAt: { $exists: false } });
     if (active) return NextResponse.json({ error: "End your active work session first." }, { status: 409 });
     const now = new Date();
