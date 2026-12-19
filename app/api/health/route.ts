@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb";
+import { getMongoClient } from "@/lib/mongodb";
 
 export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    const client = await clientPromise;
+    const client = await getMongoClient();
     await client.db("worklin").command({ ping: 1 });
     return NextResponse.json({ status: "ok", database: "connected", app: "WORKLIN" });
   } catch {
