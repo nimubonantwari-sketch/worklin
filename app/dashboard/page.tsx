@@ -39,11 +39,11 @@ export default function DashboardPage() {
         <p style={{ color: "var(--muted)" }}>{user.email} · {isWorker ? "Worker account / Konti y'umukozi" : "Employer account / Konti y'umukoresha"}</p>
       </section>
       <div className="jobs">
-        <article className="job-card"><span className="job-type">PROFILE · UMwirondoro</span><h3>Complete your profile</h3><p>Add your location, phone number, skills, experience and availability.</p><span className="job-meta">Profile setup is coming next</span></article>
+        <article className="job-card"><span className="job-type">PROFILE · UMWIRONDORO</span><h3>Complete your profile</h3><p>Add your location, phone number, skills, experience and availability.</p><Link href="/profile" className="btn btn-light" style={{marginTop:"auto",textAlign:"center"}}>Edit profile / Hindura</Link></article>
         <article className="job-card"><span className="job-type">OPPORTUNITIES · AMAHIRWE</span><h3>{isWorker ? "Explore available jobs" : "Create a job post"}</h3><p>{isWorker ? "Browse opportunities and prepare to apply." : "Publish a role and find suitable workers."}</p><Link href={isWorker ? "/jobs" : "/jobs/new"} className="btn btn-light" style={{ marginTop: "auto", textAlign: "center" }}>{isWorker ? "Browse jobs" : "View opportunities"}</Link></article>
-        <article className="job-card"><span className="job-type">WORKLIN ACCOUNT</span><h3>Account created</h3><p>Your login is active. Identity verification and additional account details will be added in the next stage.</p><span className="job-meta">Verification: {user.verified ? "Verified" : "Not yet verified"}</span></article>
+        <article className="job-card"><span className="job-type">WORKLIN TOOLS</span><h3>{isWorker ? "My applications & hours" : "Applications & timesheets"}</h3><p>{isWorker ? "Follow your applications and record the hours you work." : "Review candidates and approve submitted work hours."}</p><Link href="/applications" className="btn btn-light" style={{marginTop:"auto",textAlign:"center"}}>Applications</Link><Link href="/time" className="btn btn-light" style={{marginTop:8,textAlign:"center"}}>Work time / Amasaha</Link><span className="job-meta">Verification: {user.verified ? "Verified" : "Not yet verified"}</span></article>
       </div>
-      <p style={{ color: "var(--muted)", fontSize: 12, marginTop: 25 }}>This is the first dashboard version. Job applications, employer job publishing, time tracking and payments are still under development.</p>
+      <p style={{ color: "var(--muted)", fontSize: 12, marginTop: 25 }}>Applications and work-time records are available in this release. Payment processing, administrator controls and identity verification still require further setup.</p>
     </main>
   );
 }
