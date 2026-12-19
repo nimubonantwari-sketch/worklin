@@ -27,7 +27,7 @@ export async function GET() {
     const client = await getMongoClient();
     const jobs = await client.db("worklin").collection("jobs")
       .find({ status: "open" })
-      .sort({ createdAt: -1 })
+      .sort({ featured: -1, createdAt: -1 })
       .limit(100)
       .toArray();
     return NextResponse.json({ jobs: jobs.map(job => ({
