@@ -11,9 +11,9 @@ export async function getSessionUser(request: NextRequest) {
     const client = await getMongoClient();
     const user = await client.db("worklin").collection("users").findOne(
       { _id: new ObjectId(session.userId) },
-      { projection: { fullName: 1, email: 1, role: 1, verified: 1 } }
+      { projection: { fullName: 1, email: 1, role: 1, verified: 1, suspended: 1 } }
     );
-    if (!user || user.role !== session.role) return null;
+    if (!user || user.role !== session.role || user.suspended === true) return null;
     return { id: user._id.toString(), fullName: user.fullName as string, role: session.role, verified: Boolean(user.verified) };
   } catch {
     return null;
