@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {hasSameOrigin} from "@/lib/origin";
 import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { getMongoClient } from "@/lib/mongodb";
@@ -17,6 +18,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!hasSameOrigin(request)) return NextResponse.json({error:"Invalid request origin."},{status:403});
   const user = await getSessionUser(request);
   if (!user) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   if (user.role !== "worker") return NextResponse.json({ error: "Only workers can apply." }, { status: 403 });
