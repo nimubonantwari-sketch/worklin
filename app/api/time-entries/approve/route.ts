@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {hasSameOrigin} from "@/lib/origin";
 import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { getMongoClient } from "@/lib/mongodb";
@@ -8,6 +9,7 @@ export const runtime = "nodejs";
 const schema = z.object({ entryId: z.string().regex(/^[a-f\d]{24}$/i), decision: z.enum(["approved", "rejected"]) });
 
 export async function PATCH(request: NextRequest) {
+  if (!hasSameOrigin(request)) return NextResponse.json({error:"Invalid request origin."},{status:403});
   const user = await getSessionUser(request);
   if (!user) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   if (user.role !== "employer") return NextResponse.json({ error: "Only employers can review time." }, { status: 403 });
