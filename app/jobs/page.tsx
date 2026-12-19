@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MapPin, Search } from "lucide-react";
 
-type Job = { id: string; title: string; category: string; description: string; location: string; jobType: string; payRate: number; payPeriod: string; openings: number; employerName: string; requirements?: string; workingDays?: string; hoursPerDay?: number | null; duration?: string };
+type Job = { id: string; title: string; category: string; description: string; location: string; jobType: string; payRate: number; payPeriod: string; openings: number; employerName: string; requirements?: string; workingDays?: string; hoursPerDay?: number | null; duration?: string; featured?: boolean };
 
 export default function JobsPage() {
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -43,7 +43,7 @@ export default function JobsPage() {
       {error && <p role="alert" style={{ color: "#b42318" }}>{error}</p>}
       {!loading && !error && filtered.length === 0 && <article className="job-card"><h3>No published jobs yet</h3><p>Akazi kazashyirwa hano abakoresha nibatangira kugatangaza.</p></article>}
       <div className="jobs">{filtered.map(job => <article className="job-card" key={job.id}>
-        <span className="job-type">{job.jobType}</span><h3>{job.title}</h3><p>{job.employerName} · {job.category}</p><p>{job.description}</p>{job.requirements&&<small style={{color:"var(--muted)"}}>Requirements: {job.requirements}</small>}{(job.workingDays||job.hoursPerDay||job.duration)&&<small style={{color:"var(--muted)",marginTop:7}}>Schedule: {job.workingDays||"Flexible"} · {job.hoursPerDay?job.hoursPerDay+" hrs/day":""} · {job.duration||""}</small>}
+        <span className="job-type">{job.featured?"FEATURED · ":""}{job.jobType}</span><h3>{job.title}</h3><p>{job.employerName} · {job.category}</p><p>{job.description}</p>{job.requirements&&<small style={{color:"var(--muted)"}}>Requirements: {job.requirements}</small>}{(job.workingDays||job.hoursPerDay||job.duration)&&<small style={{color:"var(--muted)",marginTop:7}}>Schedule: {job.workingDays||"Flexible"} · {job.hoursPerDay?job.hoursPerDay+" hrs/day":""} · {job.duration||""}</small>}
         <div className="job-meta"><span><MapPin size={12} style={{ verticalAlign: "middle", marginRight: 3 }}/>{job.location}</span><strong className="pay">{job.payRate.toLocaleString()} RWF / {job.payPeriod}</strong></div>
         <small style={{ color: "var(--muted)", marginTop: 10 }}>{job.openings} opening(s)</small>
         {(!signedIn || role === "worker") && <button className="btn btn-green" style={{ marginTop: 14 }} onClick={() => apply(job.id)}>Apply / Saba akazi</button>}
