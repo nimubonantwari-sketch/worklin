@@ -20,6 +20,10 @@ const profileSchema = z.object({
   accommodation: z.enum(["own", "rent", "none", "not-applicable"]).optional().default("not-applicable"),
   paymentMethod: z.enum(["mobile-money", "bank-transfer", "cash", "not-set"]).optional().default("not-set"),
   payoutPhone: z.string().trim().max(40).optional().default(""),
+  organizationName: z.string().trim().max(160).optional().default(""),
+  organizationType: z.string().trim().max(100).optional().default(""),
+  website: z.string().trim().max(200).optional().default(""),
+  registrationNumber: z.string().trim().max(100).optional().default(""),
 });
 
 export async function GET(request: NextRequest) {
