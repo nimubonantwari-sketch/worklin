@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const db = (await getMongoClient()).db("worklin");
   const query = user.role === "worker" ? { workerId: user.id } : { employerId: user.id };
   const entries = await db.collection("timeEntries").find(query).sort({ startedAt: -1 }).limit(100).toArray();
-  return NextResponse.json({ entries: entries.map(e => ({ id: e._id.toString(), jobTitle: e.jobTitle, workerName: e.workerName, startedAt: e.startedAt, endedAt: e.endedAt ?? null, minutes: e.minutes ?? null, status: e.status })) });
+  return NextResponse.json({ entries: entries.map(e => ({ id: e._id.toString(), jobTitle: e.jobTitle, workerName: e.workerName, startedAt: e.startedAt, endedAt: e.endedAt ?? null, minutes: e.minutes ?? null, status: e.status, payRate: e.payRate ?? null, payPeriod: e.payPeriod ?? null, earnings: e.status === "approved" && e.payPeriod === "hour" && e.minutes ? Math.round((e.minutes / 60) * e.payRate) : null })) });
 }
 
 export async function POST(request: NextRequest) {
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     const active = await db.collection("timeEntries").findOne({ workerId: user.id, endedAt: { $exists: false } });
     if (active) return NextResponse.json({ error: "End your active work session first." }, { status: 409 });
     const now = new Date();
-    const result = await db.collection("timeEntries").insertOne({ jobId: parsed.data.jobId, jobTitle: job.title, employerId: job.employerId, workerId: user.id, workerName: user.fullName, startedAt: now, status: "pending", createdAt: now });
+    const result = await db.collection("timeEntries").insertOne({ jobId: parsed.data.jobId, jobTitle: job.title, employerId: job.employerId, workerId: user.id, workerName: user.fullName, payRate: job.payRate, payPeriod: job.payPeriod, startedAt: now, status: "pending", createdAt: now });
     return NextResponse.json({ entryId: result.insertedId.toString(), startedAt: now }, { status: 201 });
   } catch { return NextResponse.json({ error: "Could not start work." }, { status: 500 }); }
 }
