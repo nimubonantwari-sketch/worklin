@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {hasSameOrigin} from "@/lib/origin";
 import { hash } from "bcryptjs";
 import { z } from "zod";
 import { getMongoClient } from "@/lib/mongodb";
@@ -14,6 +15,7 @@ const schema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  if (!hasSameOrigin(request)) return NextResponse.json({error:"Invalid request origin."},{status:403});
   try {
     const parsed = schema.safeParse(await request.json());
     if (!parsed.success) {
