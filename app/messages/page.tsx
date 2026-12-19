@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 type App={id:string;jobTitle:string;workerName?:string;status:string};type Msg={id:string;senderName:string;senderId:string;body:string;createdAt:string};
 export default function MessagesPage(){const [apps,setApps]=useState<App[]>([]);const [selected,setSelected]=useState("");const [msgs,setMsgs]=useState<Msg[]>([]);const [body,setBody]=useState("");const [error,setError]=useState("");
- async function loadApps(){const r=await fetch("/api/applications");if(!r.ok){location.href="/login";return;}const d=await r.json();setApps(d.applications||[]);if(!selected&&d.applications?.[0])setSelected(d.applications[0].id);}
+ async function loadApps(){const r=await fetch("/api/applications");if(!r.ok){location.href="/login";return;}const d=await r.json();setApps(d.applications||[]);const wanted=new URLSearchParams(window.location.search).get("applicationId");const preferred=d.applications?.find((a:App)=>a.id===wanted);if(!selected&&d.applications?.[0])setSelected(preferred?.id||d.applications[0].id);}
  async function loadMsgs(id:string){const r=await fetch("/api/messages?applicationId="+encodeURIComponent(id));const d=await r.json();if(!r.ok){setError(d.error);return;}setMsgs(d.messages||[]);}
  useEffect(()=>{loadApps().catch(e=>setError(e.message));},[]);useEffect(()=>{if(selected)loadMsgs(selected);},[selected]);
  async function send(e:React.FormEvent){e.preventDefault();const r=await fetch("/api/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({applicationId:selected,body})});const d=await r.json();if(!r.ok){setError(d.error);return;}setBody("");await loadMsgs(selected);}
