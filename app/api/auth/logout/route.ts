@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import {hasSameOrigin} from "@/lib/origin";
 import { sessionCookieName } from "@/lib/auth";
 
 export async function POST() {
