@@ -18,5 +18,7 @@ export async function PATCH(request: NextRequest) {
     { $set: { status: parsed.data.status, updatedAt: new Date(), reviewedBy: user.id } }
   );
   if (!result.matchedCount) return NextResponse.json({ error: "Application not found or already reviewed." }, { status: 404 });
+  const application = await db.collection("applications").findOne({ _id: new ObjectId(parsed.data.applicationId) });
+  if (application) await db.collection("notifications").insertOne({ userId: application.workerId, type: "application", title: "Application status updated", body: "Your application for " + application.jobTitle + " was " + parsed.data.status + ".", read: false, createdAt: new Date() });
   return NextResponse.json({ success: true });
 }
