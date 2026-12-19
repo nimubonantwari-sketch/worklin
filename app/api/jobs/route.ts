@@ -41,6 +41,7 @@ export async function GET() {
       payPeriod: job.payPeriod,
       openings: job.openings,
       startDate: job.startDate ?? null,
+      featured: Boolean(job.featured),
       requirements: job.requirements ?? "", workingDays: job.workingDays ?? "", hoursPerDay: job.hoursPerDay ?? null, duration: job.duration ?? "",
       employerName: job.employerName,
       createdAt: job.createdAt,
@@ -67,6 +68,7 @@ export async function POST(request: NextRequest) {
       employerId: user.id,
       employerName: user.fullName,
       status: "open",
+      featured: false,
       createdAt: now,
       updatedAt: now,
     });
