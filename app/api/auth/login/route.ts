@@ -22,12 +22,12 @@ export async function POST(request: NextRequest) {
     const user = await client.db("worklin").collection("users").findOne({
       email: parsed.data.email.toLowerCase(),
     });
-    if (!user || typeof user.passwordHash !== "string" || !(await compare(parsed.data.password, user.passwordHash))) {
+    if (!user || user.suspended === true || typeof user.passwordHash !== "string" || !(await compare(parsed.data.password, user.passwordHash))) {
       return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });
     }
 
     const role = user.role as UserRole;
-    if (role !== "worker" && role !== "employer") {
+    if (role !== "worker" && role !== "employer" && role !== "admin") {
       return NextResponse.json({ error: "This account role is not supported." }, { status: 403 });
     }
 
