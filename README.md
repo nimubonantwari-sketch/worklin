@@ -85,12 +85,11 @@ Database connectivity can be checked at `/api/health`. Do not expose this endpoi
 
 ## Remaining launch requirements
 
-- Admin role, dashboard, verification and moderation workflows
-- Messaging, notifications, complaints/disputes and audit trail
-- Approved-hours earnings calculations (breaks, overtime, pay periods)
-- Mobile Money and bank transfer provider selection, merchant onboarding and API credentials
-- Rate limiting, CSRF/origin protections and security review
-- Successful CI build and a deployed Vercel environment connected to MongoDB Atlas
+- Finish independent end-to-end testing of admin, messaging, notifications, reporting and payment-record workflows
+- Add audit trails and robust anti-abuse protections, including rate limiting and CSRF/origin protections
+- Add detailed earnings rules for breaks, overtime and pay periods
+- Select Mobile Money and bank transfer providers, complete merchant onboarding and configure private provider API credentials
+- Complete security review and deploy to Vercel with working MongoDB Atlas and AUTH_SECRET environment variables
 
 
 ## Payments limitation
