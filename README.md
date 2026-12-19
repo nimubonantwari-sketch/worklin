@@ -20,7 +20,7 @@ This repository contains the first Next.js application foundation:
 - MongoDB connection helper and database health endpoint
 - Vercel-compatible Next.js structure
 
-The job cards currently shown on the homepage are **demo content**, not live job listings. Worker/employer accounts and a basic sign-in dashboard are now implemented as an initial stage. Admin moderation and verification, messaging, payment processing, detailed earnings and overtime rules, abuse protections, and production testing still need implementation. The current time tracker records elapsed minutes and employer review; it does not yet calculate or transfer wages.
+The job cards currently shown on the homepage are **demo content**, not live job listings. Worker/employer accounts and a basic sign-in dashboard are now implemented as an initial stage. Messaging, notifications, complaint reporting, admin moderation, user verification, job moderation, and payment-record tracking are implemented as initial workflows. Actual Mobile Money/bank transfer execution, detailed overtime and break rules, abuse protections, and production testing still need implementation. The current timesheet calculates simple hourly estimates for approved sessions; it does not transfer money.
 
 ## Main product requirements
 
@@ -91,3 +91,8 @@ Database connectivity can be checked at `/api/health`. Do not expose this endpoi
 - Mobile Money and bank transfer provider selection, merchant onboarding and API credentials
 - Rate limiting, CSRF/origin protections and security review
 - Successful CI build and a deployed Vercel environment connected to MongoDB Atlas
+
+
+## Payments limitation
+
+WORKLIN currently records payment intent/status for approved hourly work and lets an administrator mark a transfer as paid or failed after checking it externally. **It does not initiate a real Mobile Money or bank transfer.** Real transfers require selecting a provider (for example, a supported Rwanda Mobile Money aggregator or bank), signing its merchant agreement, and configuring its private API credentials and webhook verification in the hosting environment.
