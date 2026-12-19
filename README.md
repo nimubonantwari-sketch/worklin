@@ -1,31 +1,67 @@
 # WORKLIN
 
-**Connect workers with employers. Get paid for every hour you work.**
+**WORK ANYTIME. EARN EVERY HOUR.**
 
-WORKLIN is an online job marketplace connecting job seekers with individuals, businesses, companies, and organizations.
+WORKLIN is a bilingual (Kinyarwanda / English) work marketplace, starting in Rwanda and designed to expand across Africa. It connects job seekers with individuals, businesses, companies, and organizations.
 
-## Workers
-- Registration, login, and profiles
-- Skills, qualifications, education, experience, location, availability
-- Search and filter temporary, part-time, full-time, casual, skilled, unskilled, and online jobs
+## Current project status
 
-## Employers
-- Employer accounts and profiles
-- Post jobs with title, category, description, skills, worker count, location, working days/hours, hourly rate, duration, start date, and requirements
+This repository contains the first Next.js application foundation:
+- Responsive bilingual landing page with English / Kinyarwanda switch
+- Sample opportunity cards and category filters
+- Initial Next.js, TypeScript, React, and MongoDB dependencies
+- MongoDB connection helper and database health endpoint
+- Vercel-compatible Next.js structure
 
-## Admin dashboard
-Manage workers and employers, verify accounts, monitor job adverts and payments, resolve complaints, manage subscriptions and fees, and prevent fraud.
+The job cards currently shown on the homepage are **demo content**, not live job listings. User accounts, secure authentication, employer posting, admin tools, time approval, messaging, and payment processing still need implementation and testing.
 
-## Work-time tracking
-Workers check in with Start Work and check out with End Work. The system calculates hours; employers review and approve records; earnings are calculated from approved hours and the agreed rate. Support breaks, overtime, daily/weekly/monthly records, and payment history.
+## Main product requirements
 
-## Payments and business model
-Support mobile money, bank transfers, and other digital methods. Employers may pay workers directly or pay through WORKLIN. Potential revenue: paid and featured job adverts, premium employer accounts, and optional service fees. Job seekers can initially register and search for free.
+### Workers
+- Register and maintain a profile: contact details, country/location, education, skills, qualifications, experience, availability, and preferred job type.
+- Find temporary, part-time, full-time, casual, skilled, unskilled, and online work.
 
-## International expansion
-Start in Rwanda, then expand across Africa and worldwide. Plan for multiple countries, currencies, languages, and payment systems.
+### Employers
+- Create an employer profile and post opportunities with role, description, required skills, number of workers, location, schedule, pay rate, duration, start date, and requirements.
 
-## Configuration and security
-Store credentials in environment variables. See `.env.example`. Never commit real database passwords, API keys, or tokens.
+### Work-time tracking
+- Workers start and end shifts.
+- Employers review and approve timesheets.
+- Calculate earnings from approved hours and agreed rates; support breaks, overtime, daily/weekly/monthly records, and payment history.
+
+### Admin and trust
+- Verify users, moderate job posts, review reports and disputes, monitor payments, manage subscriptions and fees, and help prevent fraud.
+
+### Payments
+Plan for Mobile Money and bank transfers. Actual payment integration requires selecting supported providers, obtaining merchant/API credentials, and completing provider onboarding. Never store payment credentials in source code.
+
+## Local development
+
+Requirements: Node.js 20 or newer and npm.
+
+1. Clone the repository:
+   `git clone https://github.com/nimubonantwari-sketch/worklin.git`
+2. Install dependencies:
+   `npm install`
+3. Copy `.env.example` to `.env.local` and set a valid MongoDB Atlas connection string:
+   `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/worklin?retryWrites=true&w=majority`
+4. Start the development server:
+   `npm run dev`
+5. Open `http://localhost:3000`.
+
+Database connectivity can be checked at `/api/health`. Do not expose this endpoint's server configuration or place real credentials in Git.
+
+## Deploying to Vercel
+
+1. Import `nimubonantwari-sketch/worklin` from GitHub into Vercel.
+2. Add `MONGODB_URI` under Project Settings → Environment Variables for the environments you use.
+3. Deploy the project. Vercel detects Next.js automatically.
+4. Confirm the homepage and `/api/health` after deployment.
+
+## Security
+
+- Keep real credentials in local environment files or the hosting provider's secret environment settings.
+- Never commit `.env`, MongoDB passwords, payment keys, or access tokens.
+- Add authentication, authorization, validation, rate limiting, and audit logging before production use.
 
 **WORKLIN — WORK ANYTIME. EARN EVERY HOUR.**
