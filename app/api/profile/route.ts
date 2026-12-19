@@ -15,6 +15,8 @@ const profileSchema = z.object({
   age: z.number().int().min(16).max(100).optional(),
   education: z.string().trim().max(500).optional().default(""),
   skills: z.array(z.string().trim().min(1).max(80)).max(30).default([]),
+  qualifications: z.string().trim().max(1000).optional().default(""),
+  preferredJobTypes: z.array(z.string().trim().min(1).max(60)).max(10).default([]),
   experience: z.string().trim().max(2000).optional().default(""),
   availability: z.string().trim().max(120).optional().default(""),
   accommodation: z.enum(["own", "rent", "none", "not-applicable"]).optional().default("not-applicable"),
