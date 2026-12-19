@@ -17,6 +17,8 @@ const profileSchema = z.object({
   experience: z.string().trim().max(2000).optional().default(""),
   availability: z.string().trim().max(120).optional().default(""),
   accommodation: z.enum(["own", "rent", "none", "not-applicable"]).optional().default("not-applicable"),
+  paymentMethod: z.enum(["mobile-money", "bank-transfer", "cash", "not-set"]).optional().default("not-set"),
+  payoutPhone: z.string().trim().max(40).optional().default(""),
 });
 
 export async function GET(request: NextRequest) {
