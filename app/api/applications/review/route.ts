@@ -5,7 +5,7 @@ import { getMongoClient } from "@/lib/mongodb";
 import { getSessionUser } from "@/lib/session";
 
 export const runtime = "nodejs";
-const schema = z.object({ applicationId: z.string().regex(/^[a-f\\d]{24}$/i), status: z.enum(["accepted", "rejected"]) });
+const schema = z.object({ applicationId: z.string().regex(/^[a-f0-9]{24}$/i), status: z.enum(["accepted", "rejected"]) });
 export async function PATCH(request: NextRequest) {
   const user = await getSessionUser(request);
   if (!user) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
