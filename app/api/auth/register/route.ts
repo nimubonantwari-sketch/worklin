@@ -24,6 +24,7 @@ export async function POST(request: NextRequest) {
     const normalizedEmail = email.toLowerCase();
     const client = await getMongoClient();
     const users = client.db("worklin").collection("users");
+    await users.createIndex({ email: 1 }, { unique: true });
 
     const existing = await users.findOne({ email: normalizedEmail }, { projection: { _id: 1 } });
     if (existing) {
@@ -54,7 +55,10 @@ export async function POST(request: NextRequest) {
       maxAge: 60 * 60 * 24 * 7,
     });
     return response;
-  } catch {
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === 11000) {
+      return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
+    }
     return NextResponse.json({ error: "Registration could not be completed. Please try again." }, { status: 500 });
   }
 }
