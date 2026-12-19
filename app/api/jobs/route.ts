@@ -16,6 +16,10 @@ const jobSchema = z.object({
   payPeriod: z.enum(["hour", "day", "month", "project"]),
   openings: z.number().int().min(1).max(10000),
   startDate: z.string().optional(),
+  requirements: z.string().trim().max(2000).optional().default(""),
+  workingDays: z.string().trim().max(120).optional().default(""),
+  hoursPerDay: z.number().min(0.5).max(24).optional(),
+  duration: z.string().trim().max(120).optional().default(""),
 });
 
 export async function GET() {
@@ -37,6 +41,7 @@ export async function GET() {
       payPeriod: job.payPeriod,
       openings: job.openings,
       startDate: job.startDate ?? null,
+      requirements: job.requirements ?? "", workingDays: job.workingDays ?? "", hoursPerDay: job.hoursPerDay ?? null, duration: job.duration ?? "",
       employerName: job.employerName,
       createdAt: job.createdAt,
     })) });
