@@ -2,96 +2,104 @@
 
 **WORK ANYTIME. EARN EVERY HOUR.**
 
-WORKLIN is a bilingual (Kinyarwanda / English) work marketplace, starting in Rwanda and designed to expand across Africa. It connects job seekers with individuals, businesses, companies, and organizations.
+WORKLIN is a bilingual (Kinyarwanda / English) job marketplace starting in Rwanda and designed to expand across Africa. It connects workers with individuals, businesses, companies and organizations.
 
-## Current project status
+## Implemented in this repository
 
-This repository contains the current WORKLIN application implementation:
-- Responsive bilingual landing page with English / Kinyarwanda switch
-- Worker and employer registration, sign-in, sign-out, and session lookup API
-- Employer-only job publishing API and public job search page
-- Password hashing and signed HTTP-only session cookie
-- Worker and employer profile editing (contact, location, skills, experience, availability, and related fields)
-- Worker job applications and employer accept/reject review
-- Work-session start/end tracking and employer approval/rejection of submitted hours
-- Basic worker/employer dashboard with links to profiles, applications, and time records
-- Sample opportunity cards and category filters
-- Initial Next.js, TypeScript, React, and MongoDB dependencies
-- MongoDB connection helper and database health endpoint
-- Vercel-compatible Next.js structure
+- Responsive landing page with English / Kinyarwanda switch.
+- Worker and employer registration, sign-in, sign-out and session lookup.
+- Password hashing, signed HTTP-only sessions, role checks and suspended-account checks.
+- Worker profiles: contact details, age, gender, education, skills, qualifications, experience, preferred job types, availability, accommodation and payout preferences.
+- Employer profiles: organization name/type, website, registration number, contact details and location.
+- Job publishing with category, description, skills/qualifications, job type, openings, location, rate, pay period, start date, working days, daily hours and duration.
+- Public job search, applications, employer accept/reject workflow and application-linked conversations.
+- Notifications for applications, messages, timesheet reviews and payment status.
+- Worker shift start/end records; only workers with accepted applications can start shifts.
+- Employer timesheet approval/rejection and simple hourly earnings calculation.
+- Complaint/report submission and admin moderation.
+- Admin account verification/suspension, job status moderation, featured job ads, report handling and payment-record review.
+- Payment records for approved hourly timesheets.
 
-The job cards currently shown on the homepage are **demo content**, not live job listings. Worker/employer accounts and a basic sign-in dashboard are now implemented as an initial stage. Messaging, notifications, complaint reporting, admin moderation, user verification, job moderation, and payment-record tracking are implemented as initial workflows. Actual Mobile Money/bank transfer execution, detailed overtime and break rules, abuse protections, and production testing still need implementation. The current timesheet calculates simple hourly estimates for approved sessions; it does not transfer money.
+Homepage sample opportunity cards are **demo content**, not live vacancies. Live job listings come from employer posts in MongoDB.
 
-## Main product requirements
+## Routes
 
-### Workers
-- Register and maintain a profile: contact details, country/location, education, skills, qualifications, experience, availability, and preferred job type.
-- Find temporary, part-time, full-time, casual, skilled, unskilled, and online work.
+- `/` — landing page
+- `/register`, `/login` — account access
+- `/dashboard` — worker, employer or administrator dashboard
+- `/profile` — profile editing
+- `/jobs`, `/jobs/new` — browse and publish jobs
+- `/applications` — application history and employer decisions
+- `/messages` — conversations for applications
+- `/notifications` — notification inbox
+- `/time` — shift recording and timesheet review
+- `/payments` — payment record history and employer payment records
+- `/report` — submit a complaint
+- `/admin` — admin console (admin role only)
 
-### Employers
-- Create an employer profile and post opportunities with role, description, required skills, number of workers, location, schedule, pay rate, duration, start date, and requirements.
+## API overview
 
-### Work-time tracking
-- Workers start and end shifts.
-- Employers review and approve timesheets.
-- Calculate earnings from approved hours and agreed rates; support breaks, overtime, daily/weekly/monthly records, and payment history.
-
-### Admin and trust
-- Verify users, moderate job posts, review reports and disputes, monitor payments, manage subscriptions and fees, and help prevent fraud.
-
-### Payments
-Plan for Mobile Money and bank transfers. Actual payment integration requires selecting supported providers, obtaining merchant/API credentials, and completing provider onboarding. Never store payment credentials in source code.
+- Authentication: `/api/auth/register`, `/api/auth/login`, `/api/auth/me`, `/api/auth/logout`
+- Jobs: `GET/POST /api/jobs`
+- Profiles: `GET/PUT /api/profile`
+- Applications: `GET/POST /api/applications`, `PATCH /api/applications/review`
+- Messaging: `GET/POST /api/messages`
+- Notifications: `GET/PATCH /api/notifications`
+- Timesheets: `GET/POST/PATCH /api/time-entries`, `PATCH /api/time-entries/approve`
+- Reports: `POST /api/reports`
+- Payments: `GET/POST /api/payments`
+- Admin: `GET /api/admin/overview`, `PATCH /api/admin/actions`, `PATCH /api/admin/payments`
+- Health: `GET /api/health`
 
 ## Local development
 
-Requirements: Node.js 20 or newer and npm.
+Requirements: Node.js 20+ and npm.
 
 1. Clone the repository:
    `git clone https://github.com/nimubonantwari-sketch/worklin.git`
-2. Install dependencies:
+2. Install packages:
    `npm install`
-3. Copy `.env.example` to `.env.local` and set a valid MongoDB Atlas connection string:
-   `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/worklin?retryWrites=true&w=majority`\n   `AUTH_SECRET=<long-random-secret-at-least-32-characters>`
-4. Start the development server:
-   `npm run dev`
-5. Open `http://localhost:3000`.
+3. Copy `.env.example` to `.env.local`.
+4. Set these private environment variables in `.env.local`:
+   - `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/worklin?retryWrites=true&w=majority`
+   - `AUTH_SECRET=<unique-random-secret-at-least-32-characters>`
+5. Start the app with `npm run dev` and open `http://localhost:3000`.
 
-Database connectivity can be checked at `/api/health`. Do not expose this endpoint's server configuration or place real credentials in Git.
+Never commit `.env.local`, database passwords, payment API keys or access tokens.
+
+## Administrator account
+
+Public registration does not allow creating administrator accounts. Register a normal account first. Then, using a trusted MongoDB Atlas admin session, promote only the chosen account:
+
+`db.users.updateOne({ email: "admin@example.com" }, { $set: { role: "admin" } })`
+
+Replace the example email with the exact email used to register the administrator. Sign out and sign in again after the role change. Keep database credentials private.
 
 ## Deploying to Vercel
 
 1. Import `nimubonantwari-sketch/worklin` from GitHub into Vercel.
-2. Add `MONGODB_URI` and `AUTH_SECRET` under Project Settings → Environment Variables for the environments you use. Generate a unique random `AUTH_SECRET` of at least 32 characters.
-3. Deploy the project. Vercel detects Next.js automatically.
-4. Confirm the homepage and `/api/health` after deployment.
+2. Add `MONGODB_URI` and `AUTH_SECRET` under Vercel Project Settings → Environment Variables.
+3. Deploy and verify the home page and `/api/health`.
 
-## Security
+A Vercel connection is needed to deploy from the connected hosting account. No production deployment has been confirmed yet.
 
-- Keep real credentials in local environment files or the hosting provider's secret environment settings.
-- Never commit `.env`, MongoDB passwords, payment keys, or access tokens.
-- Authentication, role checks, password hashing, input validation, HTTP-only session cookies, same-origin checks on state-changing API routes, and baseline security response headers are implemented. Before production use, add rate limiting, audit logging, stronger abuse controls, and a full security review.
+## Payments — important limitation
+
+WORKLIN currently records an employer's payment action for approved hourly work. It does **not** automatically move money. The administrator may mark a payment record as paid only after checking the transfer outside WORKLIN.
+
+MTN Rwanda's MoMo developer platform documents both collections and disbursement/transfer APIs, including a go-live onboarding process. Real integration requires a merchant account, product subscription, API credentials, callback setup and production approval. Bank transfers likewise require an agreed bank/provider API and credentials. Keep all credentials in Vercel environment variables, never in GitHub.
+
+## Remaining before public launch
+
+- Connect the Vercel account and configure production environment variables.
+- Complete successful CI/build and end-to-end tests. GitHub Actions checks have been queued; a successful run has not yet been confirmed.
+- Choose and onboard the Mobile Money and bank-transfer providers, then implement and test real transfers and signed webhooks.
+- Add detailed break/overtime and non-hourly pay rules.
+- Add rate limiting, audit logs, stronger anti-abuse measures and a full security review.
+- Add premium employer subscriptions and paid listing billing if those revenue options are required at launch.
+
+## Security baseline
+
+The app uses password hashing, signed HTTP-only cookies, role checks, input validation, same-origin checks on state-changing API routes and baseline security response headers. These are an initial baseline, not a substitute for a production security review.
 
 **WORKLIN — WORK ANYTIME. EARN EVERY HOUR.**
-
-
-## Implemented routes (current increment)
-
-- `/profile` — worker/employer profile editing
-- `/applications` — worker application history and employer review
-- `/time` — worker shift start/end and employer timesheet review\n- `/messages` — conversations linked to job applications\n- `/notifications` — user notification inbox\n- `/payments` — payment records and employer payment recording\n- `/admin` — admin verification, account suspension, job moderation, reports and payment-record review (admin role required)\n- `/report` — submit a complaint about a job, account or application
-- `POST /api/applications`, `GET /api/applications`, `PATCH /api/applications/review`
-- `GET /api/profile`, `PUT /api/profile`
-- `GET /api/time-entries`, `POST /api/time-entries`, `PATCH /api/time-entries`, `PATCH /api/time-entries/approve`\n- `GET /api/messages`, `POST /api/messages`, `GET /api/notifications`, `PATCH /api/notifications`\n- `POST /api/reports`, `GET /api/payments`, `POST /api/payments`\n- Admin APIs: `GET /api/admin/overview`, `PATCH /api/admin/actions`, `PATCH /api/admin/payments`
-
-## Remaining launch requirements
-
-- Finish independent end-to-end testing of admin, messaging, notifications, reporting and payment-record workflows
-- Add audit trails and robust anti-abuse protections, including rate limiting and CSRF/origin protections
-- Add detailed earnings rules for breaks, overtime and pay periods
-- Select Mobile Money and bank transfer providers, complete merchant onboarding and configure private provider API credentials
-- Complete security review and deploy to Vercel with working MongoDB Atlas and AUTH_SECRET environment variables
-
-
-## Payments limitation
-
-WORKLIN currently records payment intent/status for approved hourly work and lets an administrator mark a transfer as paid or failed after checking it externally. **It does not initiate a real Mobile Money or bank transfer.** Real transfers require selecting a provider (for example, a supported Rwanda Mobile Money aggregator or bank), signing its merchant agreement, and configuring its private API credentials and webhook verification in the hosting environment.
