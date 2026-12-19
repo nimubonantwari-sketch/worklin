@@ -19,5 +19,7 @@ export async function PATCH(request: NextRequest) {
     { $set: { status: parsed.data.decision, reviewedAt: new Date(), reviewedBy: user.id } }
   );
   if (!result.matchedCount) return NextResponse.json({ error: "Time entry not found or already reviewed." }, { status: 404 });
+  const entry = await db.collection("timeEntries").findOne({ _id: new ObjectId(parsed.data.entryId) });
+  if (entry) await db.collection("notifications").insertOne({ userId: entry.workerId, type: "timesheet", title: "Timesheet reviewed", body: "Your hours for " + entry.jobTitle + " were " + parsed.data.decision + ".", read: false, createdAt: new Date() });
   return NextResponse.json({ success: true });
 }
