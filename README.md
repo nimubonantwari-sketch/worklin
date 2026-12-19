@@ -11,13 +11,16 @@ This repository contains the first Next.js application foundation:
 - Worker and employer registration, sign-in, sign-out, and session lookup API
 - Employer-only job publishing API and public job search page
 - Password hashing and signed HTTP-only session cookie
-- Basic worker/employer dashboard after sign-in
+- Worker and employer profile editing (contact, location, skills, experience, availability, and related fields)
+- Worker job applications and employer accept/reject review
+- Work-session start/end tracking and employer approval/rejection of submitted hours
+- Basic worker/employer dashboard with links to profiles, applications, and time records
 - Sample opportunity cards and category filters
 - Initial Next.js, TypeScript, React, and MongoDB dependencies
 - MongoDB connection helper and database health endpoint
 - Vercel-compatible Next.js structure
 
-The job cards currently shown on the homepage are **demo content**, not live job listings. Worker/employer accounts and a basic sign-in dashboard are now implemented as an initial stage. Full worker profiles, worker applications, admin tools, time approval, messaging, payment processing, abuse protections, and production testing still need implementation.
+The job cards currently shown on the homepage are **demo content**, not live job listings. Worker/employer accounts and a basic sign-in dashboard are now implemented as an initial stage. Admin moderation and verification, messaging, payment processing, detailed earnings and overtime rules, abuse protections, and production testing still need implementation. The current time tracker records elapsed minutes and employer review; it does not yet calculate or transfer wages.
 
 ## Main product requirements
 
@@ -66,6 +69,25 @@ Database connectivity can be checked at `/api/health`. Do not expose this endpoi
 
 - Keep real credentials in local environment files or the hosting provider's secret environment settings.
 - Never commit `.env`, MongoDB passwords, payment keys, or access tokens.
-- Add authentication, authorization, validation, rate limiting, and audit logging before production use.
+- Authentication, role checks, password hashing, input validation, and HTTP-only session cookies are implemented in the initial flows. Before production use, add rate limiting, CSRF/origin protections, audit logging, stronger abuse controls, and a full security review.
 
 **WORKLIN — WORK ANYTIME. EARN EVERY HOUR.**
+
+
+## Implemented routes (current increment)
+
+- `/profile` — worker/employer profile editing
+- `/applications` — worker application history and employer review
+- `/time` — worker shift start/end and employer timesheet review
+- `POST /api/applications`, `GET /api/applications`, `PATCH /api/applications/review`
+- `GET /api/profile`, `PUT /api/profile`
+- `GET /api/time-entries`, `POST /api/time-entries`, `PATCH /api/time-entries`, `PATCH /api/time-entries/approve`
+
+## Remaining launch requirements
+
+- Admin role, dashboard, verification and moderation workflows
+- Messaging, notifications, complaints/disputes and audit trail
+- Approved-hours earnings calculations (breaks, overtime, pay periods)
+- Mobile Money and bank transfer provider selection, merchant onboarding and API credentials
+- Rate limiting, CSRF/origin protections and security review
+- Successful CI build and a deployed Vercel environment connected to MongoDB Atlas
