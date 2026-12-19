@@ -9,6 +9,7 @@ WORKLIN is a bilingual (Kinyarwanda / English) work marketplace, starting in Rwa
 This repository contains the first Next.js application foundation:
 - Responsive bilingual landing page with English / Kinyarwanda switch
 - Worker and employer registration, sign-in, sign-out, and session lookup API
+- Employer-only job publishing API and public job search page
 - Password hashing and signed HTTP-only session cookie
 - Basic worker/employer dashboard after sign-in
 - Sample opportunity cards and category filters
@@ -16,7 +17,7 @@ This repository contains the first Next.js application foundation:
 - MongoDB connection helper and database health endpoint
 - Vercel-compatible Next.js structure
 
-The job cards currently shown on the homepage are **demo content**, not live job listings. Worker/employer accounts and a basic sign-in dashboard are now implemented as an initial stage. Employer posting, full worker profiles, admin tools, time approval, messaging, payment processing, abuse protections, and production testing still need implementation.
+The job cards currently shown on the homepage are **demo content**, not live job listings. Worker/employer accounts and a basic sign-in dashboard are now implemented as an initial stage. Full worker profiles, worker applications, admin tools, time approval, messaging, payment processing, abuse protections, and production testing still need implementation.
 
 ## Main product requirements
 
