@@ -11,6 +11,11 @@ export default function JobsPage() {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [signedIn, setSignedIn] = useState(false);
+  const [role, setRole] = useState("");
+  const [notice, setNotice] = useState("");
+  useEffect(() => { fetch("/api/auth/me").then(async r => { if (r.ok) { const d = await r.json(); setSignedIn(true); setRole(d.user.role); } }).catch(() => {}); }, []);
+  async function apply(jobId: string) { setNotice(""); const response = await fetch("/api/applications", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jobId }) }); const data = await response.json(); if (response.status === 401) { window.location.href = "/login"; return; } setNotice(response.ok ? "Application sent / Gusaba akazi byoherejwe." : (data.error || "Could not apply.")); }
 
   useEffect(() => {
     fetch("/api/jobs").then(async response => {
@@ -33,6 +38,7 @@ export default function JobsPage() {
           <button className="btn btn-dark" aria-label="Search"><Search size={17}/></button>
         </div>
       </section>
+      {notice && <p role="status" style={{ color: "var(--green)" }}>{notice}</p>}
       {loading && <p>Loading jobs...</p>}
       {error && <p role="alert" style={{ color: "#b42318" }}>{error}</p>}
       {!loading && !error && filtered.length === 0 && <article className="job-card"><h3>No published jobs yet</h3><p>Akazi kazashyirwa hano abakoresha nibatangira kugatangaza.</p></article>}
@@ -40,6 +46,7 @@ export default function JobsPage() {
         <span className="job-type">{job.jobType}</span><h3>{job.title}</h3><p>{job.employerName} · {job.category}</p><p>{job.description}</p>
         <div className="job-meta"><span><MapPin size={12} style={{ verticalAlign: "middle", marginRight: 3 }}/>{job.location}</span><strong className="pay">{job.payRate.toLocaleString()} RWF / {job.payPeriod}</strong></div>
         <small style={{ color: "var(--muted)", marginTop: 10 }}>{job.openings} opening(s)</small>
+        {(!signedIn || role === "worker") && <button className="btn btn-green" style={{ marginTop: 14 }} onClick={() => apply(job.id)}>Apply / Saba akazi</button>}
       </article>)}</div>
       <p style={{ marginTop: 25, fontSize: 13, color: "var(--muted)" }}>Employer? <Link href="/jobs/new" style={{ color: "var(--green)", fontWeight: 700 }}>Post a job / Tangaza akazi</Link></p>
     </main>
