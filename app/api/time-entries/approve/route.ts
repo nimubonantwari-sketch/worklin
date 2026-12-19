@@ -5,7 +5,7 @@ import { getMongoClient } from "@/lib/mongodb";
 import { getSessionUser } from "@/lib/session";
 
 export const runtime = "nodejs";
-const schema = z.object({ entryId: z.string().regex(/^[a-f\\d]{24}$/i), decision: z.enum(["approved", "rejected"]) });
+const schema = z.object({ entryId: z.string().regex(/^[a-f\d]{24}$/i), decision: z.enum(["approved", "rejected"]) });
 
 export async function PATCH(request: NextRequest) {
   const user = await getSessionUser(request);
