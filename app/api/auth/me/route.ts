@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ObjectId } from "mongodb";
 import { getMongoClient } from "@/lib/mongodb";
 import { sessionCookieName, verifySessionToken } from "@/lib/auth";
 
@@ -12,7 +13,7 @@ export async function GET(request: NextRequest) {
     const session = await verifySessionToken(token);
     const client = await getMongoClient();
     const user = await client.db("worklin").collection("users").findOne(
-      { _id: new (await import("mongodb")).ObjectId(session.userId) },
+      { _id: new ObjectId(session.userId) },
       { projection: { fullName: 1, email: 1, role: 1, verified: 1 } }
     );
     if (!user) return NextResponse.json({ user: null }, { status: 401 });
