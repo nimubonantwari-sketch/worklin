@@ -51,7 +51,7 @@ Requirements: Node.js 20 or newer and npm.
 2. Install dependencies:
    `npm install`
 3. Copy `.env.example` to `.env.local` and set a valid MongoDB Atlas connection string:
-   `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/worklin?retryWrites=true&w=majority`
+   `MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/worklin?retryWrites=true&w=majority`\n   `AUTH_SECRET=<long-random-secret-at-least-32-characters>`
 4. Start the development server:
    `npm run dev`
 5. Open `http://localhost:3000`.
@@ -61,7 +61,7 @@ Database connectivity can be checked at `/api/health`. Do not expose this endpoi
 ## Deploying to Vercel
 
 1. Import `nimubonantwari-sketch/worklin` from GitHub into Vercel.
-2. Add `MONGODB_URI` under Project Settings → Environment Variables for the environments you use.
+2. Add `MONGODB_URI` and `AUTH_SECRET` under Project Settings → Environment Variables for the environments you use. Generate a unique random `AUTH_SECRET` of at least 32 characters.
 3. Deploy the project. Vercel detects Next.js automatically.
 4. Confirm the homepage and `/api/health` after deployment.
 
@@ -78,10 +78,10 @@ Database connectivity can be checked at `/api/health`. Do not expose this endpoi
 
 - `/profile` — worker/employer profile editing
 - `/applications` — worker application history and employer review
-- `/time` — worker shift start/end and employer timesheet review
+- `/time` — worker shift start/end and employer timesheet review\n- `/messages` — conversations linked to job applications\n- `/notifications` — user notification inbox\n- `/payments` — payment records and employer payment recording\n- `/admin` — admin verification, account suspension, job moderation, reports and payment-record review (admin role required)\n- `/report` — submit a complaint about a job, account or application
 - `POST /api/applications`, `GET /api/applications`, `PATCH /api/applications/review`
 - `GET /api/profile`, `PUT /api/profile`
-- `GET /api/time-entries`, `POST /api/time-entries`, `PATCH /api/time-entries`, `PATCH /api/time-entries/approve`
+- `GET /api/time-entries`, `POST /api/time-entries`, `PATCH /api/time-entries`, `PATCH /api/time-entries/approve`\n- `GET /api/messages`, `POST /api/messages`, `GET /api/notifications`, `PATCH /api/notifications`\n- `POST /api/reports`, `GET /api/payments`, `POST /api/payments`\n- Admin APIs: `GET /api/admin/overview`, `PATCH /api/admin/actions`, `PATCH /api/admin/payments`
 
 ## Remaining launch requirements
 
