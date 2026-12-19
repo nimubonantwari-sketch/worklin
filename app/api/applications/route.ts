@@ -5,7 +5,7 @@ import { getMongoClient } from "@/lib/mongodb";
 import { getSessionUser } from "@/lib/session";
 
 export const runtime = "nodejs";
-const applySchema = z.object({ jobId: z.string().regex(/^[a-f\\d]{24}$/i), message: z.string().trim().max(1500).optional().default("") });
+const applySchema = z.object({ jobId: z.string().regex(/^[a-f\d]{24}$/i), message: z.string().trim().max(1500).optional().default("") });
 
 export async function GET(request: NextRequest) {
   const user = await getSessionUser(request);
