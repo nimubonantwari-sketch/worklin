@@ -67,7 +67,7 @@ export default function Home() {
             <div className="panel-foot"><Users size={13} style={{verticalAlign:"middle",marginRight:5}}/> {language==="rw"?"Abakozi n'abakoresha bahurira hamwe.":"Workers and employers, in one place."}</div>
           </div>
         </section>
-        <section className="section" id="jobs"><div className="section-head"><div><h2>{t.jobsTitle}</h2><p>{t.jobsSub}</p></div><a href="#join" className="btn btn-light">{t.browse} <ArrowRight size={14} style={{verticalAlign:"middle"}}/></a></div>
+        <section className="section" id="jobs"><div className="section-head"><div><h2>{t.jobsTitle}</h2><p>{t.jobsSub}</p></div><a href="/jobs" className="btn btn-light">{t.browse} <ArrowRight size={14} style={{verticalAlign:"middle"}}/></a></div>
           <div className="filters">{filters.map(f=><button key={f} onClick={()=>setFilter(f)} className={"chip "+(filter===f?"active":"")}>{f}</button>)}</div>
           <div className="jobs">{visible.map(job=><article className="job-card" key={job.id}><span className="job-type">{job.type}</span><h3>{job.title}</h3><p>{job.company}</p><div className="job-meta"><span><MapPin size={12} style={{verticalAlign:"middle",marginRight:3}}/>{job.place}</span><strong className="pay">{job.pay}</strong></div></article>)}</div>
         </section>
