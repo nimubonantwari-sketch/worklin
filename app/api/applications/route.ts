@@ -35,6 +35,7 @@ export async function POST(request: NextRequest) {
       workerId: user.id, workerName: user.fullName, message: parsed.data.message,
       status: "pending", createdAt: now, updatedAt: now,
     });
+    await db.collection("notifications").insertOne({ userId: job.employerId, type: "application", title: "New job application", body: user.fullName + " applied for " + job.title + ".", read: false, createdAt: now });
     return NextResponse.json({ applicationId: result.insertedId.toString() }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Could not submit application." }, { status: 500 });
