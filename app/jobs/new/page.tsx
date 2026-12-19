@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 export default function NewJobPage() {
   const router = useRouter();
-  const [form, setForm] = useState({ title: "", category: "", description: "", location: "Kigali, Rwanda", jobType: "Part-time", payRate: "2500", payPeriod: "hour", openings: "1", startDate: "" });
+  const [form, setForm] = useState({ title: "", category: "", description: "", location: "Kigali, Rwanda", jobType: "Part-time", payRate: "2500", payPeriod: "hour", openings: "1", startDate: "", requirements: "", workingDays: "", hoursPerDay: "8", duration: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   function update(key: keyof typeof form, value: string) { setForm(current => ({ ...current, [key]: value })); }
@@ -14,7 +14,7 @@ export default function NewJobPage() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setLoading(true);
     try {
-      const response = await fetch("/api/jobs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, payRate: Number(form.payRate), openings: Number(form.openings) }) });
+      const response = await fetch("/api/jobs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, payRate: Number(form.payRate), openings: Number(form.openings), hoursPerDay: Number(form.hoursPerDay) }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not publish this job.");
       router.push("/jobs");
@@ -36,6 +36,9 @@ export default function NewJobPage() {
         {field("Pay amount / Igiciro (RWF)", <input required type="number" min="1" value={form.payRate} onChange={e => update("payRate", e.target.value)} style={inputStyle}/>)}
         {field("Pay period / Igihe", <select value={form.payPeriod} onChange={e => update("payPeriod", e.target.value)} style={inputStyle}><option value="hour">Per hour / Isaha</option><option value="day">Per day / Umunsi</option><option value="month">Per month / Ukwezi</option><option value="project">Per project / Umushinga</option></select>)}
       </div>
+      {field("Required skills and qualifications / Ibisabwa", <textarea rows={3} value={form.requirements} onChange={e => update("requirements", e.target.value)} placeholder="Skills, certificates, experience..." style={inputStyle}/>)}
+      {field("Working days / Iminsi y’akazi", <input value={form.workingDays} onChange={e => update("workingDays", e.target.value)} placeholder="Monday to Friday" style={inputStyle}/>)}
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>{field("Hours per day / Amasaha ku munsi", <input type="number" min="0.5" max="24" step="0.5" value={form.hoursPerDay} onChange={e => update("hoursPerDay", e.target.value)} style={inputStyle}/>)}{field("Expected duration / Igihe akazi kazamara", <input value={form.duration} onChange={e => update("duration", e.target.value)} placeholder="3 weeks, 6 months..." style={inputStyle}/>)}</div>
       {field("Start date / Itariki yo gutangira", <input type="date" value={form.startDate} onChange={e => update("startDate", e.target.value)} style={inputStyle}/>)}
       {error && <p role="alert" style={{ color: "#b42318", fontSize: 13 }}>{error}</p>}
       <button className="btn btn-dark" disabled={loading} type="submit">{loading ? "Publishing..." : "Publish job / Tangaza akazi"}</button>
