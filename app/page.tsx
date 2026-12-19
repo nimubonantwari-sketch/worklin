@@ -50,14 +50,14 @@ export default function Home() {
       <header className="topbar"><div className="shell" style={{display:"flex",alignItems:"center",justifyContent:"space-between",width:"100%"}}>
         <a className="brand" href="#">WORK<span>LIN</span></a>
         <nav className="navlinks"><a href="#jobs">{t.navJobs}</a><a href="#how">{t.navHow}</a></nav>
-        <div className="nav-actions"><button className="btn btn-light" onClick={()=>setLanguage(language==="en"?"rw":"en")} aria-label="Change language"><Languages size={15} style={{verticalAlign:"middle",marginRight:6}}/>{language==="en"?"RW":"EN"}</button><a className="btn btn-light" href="#join">{t.signIn}</a><a className="btn btn-dark" href="#join">{t.join}</a></div>
+        <div className="nav-actions"><button className="btn btn-light" onClick={()=>setLanguage(language==="en"?"rw":"en")} aria-label="Change language"><Languages size={15} style={{verticalAlign:"middle",marginRight:6}}/>{language==="en"?"RW":"EN"}</button><a className="btn btn-light" href="/login">{t.signIn}</a><a className="btn btn-dark" href="/register">{t.join}</a></div>
       </div></header>
       <main className="shell">
         <section className="hero">
           <div><div className="eyebrow"><span className="dot"/>{t.eyebrow}</div>
             <h1>{t.titleA}<br/><em>{t.titleB}</em><br/>{t.titleC}</h1>
             <p className="hero-copy">{t.intro}</p>
-            <div className="hero-ctas"><a className="btn btn-green" href="#join">{t.worker} <ArrowRight size={16} style={{verticalAlign:"middle",marginLeft:7}}/></a><a className="btn btn-light" href="#join">{t.employer}</a></div>
+            <div className="hero-ctas"><a className="btn btn-green" href="/register">{t.worker} <ArrowRight size={16} style={{verticalAlign:"middle",marginLeft:7}}/></a><a className="btn btn-light" href="/register">{t.employer}</a></div>
             <div className="trust"><ShieldCheck size={14} style={{verticalAlign:"middle",marginRight:6}}/>{t.trust}</div>
           </div>
           <div className="hero-panel"><div className="panel-head"><span>✳ WORKLIN {language==="rw"?"AMAHIRWE":"OPPORTUNITIES"}</span><span className="live">● LIVE PREVIEW</span></div>
@@ -72,7 +72,7 @@ export default function Home() {
           <div className="jobs">{visible.map(job=><article className="job-card" key={job.id}><span className="job-type">{job.type}</span><h3>{job.title}</h3><p>{job.company}</p><div className="job-meta"><span><MapPin size={12} style={{verticalAlign:"middle",marginRight:3}}/>{job.place}</span><strong className="pay">{job.pay}</strong></div></article>)}</div>
         </section>
         <section className="section" id="how"><div className="how"><div><div className="eyebrow" style={{background:"transparent",borderColor:"#405048",color:"#d9f36a"}}><Clock3 size={13}/> WORK. TRACK. EARN.</div><h2 style={{marginTop:18}}>{t.howTitle}</h2><p>{t.howSub}</p></div><div className="steps"><div className="step"><b>01</b><h3>{t.step1}</h3><span>{t.step1d}</span></div><div className="step"><b>02</b><h3>{t.step2}</h3><span>{t.step2d}</span></div><div className="step"><b>03</b><h3>{t.step3}</h3><span>{t.step3d}</span></div><div className="step"><b>04</b><h3>{t.step4}</h3><span>{t.step4d}</span></div></div></div></section>
-        <section className="cta" id="join"><div><h2>{t.ctaTitle}</h2><p>{t.ctaSub}</p></div><a href="mailto:hello@worklin.rw" className="btn btn-dark">{t.ctaButton} <ArrowRight size={15} style={{verticalAlign:"middle",marginLeft:6}}/></a></section>
+        <section className="cta" id="join"><div><h2>{t.ctaTitle}</h2><p>{t.ctaSub}</p></div><a href="/register" className="btn btn-dark">{t.ctaButton} <ArrowRight size={15} style={{verticalAlign:"middle",marginLeft:6}}/></a></section>
       </main>
       <footer className="shell footer"><a className="brand" href="#">WORK<span>LIN</span></a><span>{t.footer}</span><span>© {new Date().getFullYear()} WORKLIN</span></footer>
     </>
