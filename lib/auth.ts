@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from "jose";
 
-export type UserRole = "worker" | "employer";
+export type UserRole = "worker" | "employer" | "admin";
 
 function secretKey() {
   const secret = process.env.AUTH_SECRET;
@@ -21,7 +21,7 @@ export async function createSessionToken(userId: string, role: UserRole) {
 
 export async function verifySessionToken(token: string) {
   const { payload } = await jwtVerify(token, secretKey());
-  if (!payload.sub || (payload.role !== "worker" && payload.role !== "employer")) {
+  if (!payload.sub || (payload.role !== "worker" && payload.role !== "employer" && payload.role !== "admin")) {
     throw new Error("Invalid session.");
   }
   return { userId: payload.sub, role: payload.role as UserRole };
