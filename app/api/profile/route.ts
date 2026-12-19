@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {hasSameOrigin} from "@/lib/origin";
 import { z } from "zod";
 import { getMongoClient } from "@/lib/mongodb";
 import { getSessionUser } from "@/lib/session";
@@ -30,6 +31,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function PUT(request: NextRequest) {
+  if (!hasSameOrigin(request)) return NextResponse.json({error:"Invalid request origin."},{status:403});
   const user = await getSessionUser(request);
   if (!user) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   const parsed = profileSchema.safeParse(await request.json().catch(() => null));
